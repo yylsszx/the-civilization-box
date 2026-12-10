@@ -94,9 +94,16 @@ export default function App() {
     if (!e) return
     try {
       const d = JSON.parse(e.detailJson(id))
-      setDetail(d)
+      // a vanished agent returns {error:...}; close the drawer instead of
+      // feeding a malformed person to the inspector
+      if (typeof d?.id === 'number') setDetail(d)
+      else {
+        selectedRef.current = 0
+        setDetail(null)
+      }
     } catch {
-      /* agent vanished */
+      selectedRef.current = 0
+      setDetail(null)
     }
   }, [])
 

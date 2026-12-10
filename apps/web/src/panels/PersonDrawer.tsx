@@ -41,7 +41,7 @@ interface Props {
 
 export default function PersonDrawer({ detail, onClose, onBless, onTeach, onFocus }: Props) {
   const [tab, setTab] = useState<'vitals' | 'brain' | 'words'>('brain')
-  if (!detail) return null
+  if (!detail || !Array.isArray(detail.probs) || !Array.isArray(detail.obs)) return null
   const zh = currentLang() === 'zh'
 
   return (
