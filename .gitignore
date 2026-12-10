@@ -1,0 +1,22 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node
+node_modules/
+dist/
+*.local
+.vite/
+
+# Logs & scratch
+*.log
+.DS_Store
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Headless batch output
+*.cbf

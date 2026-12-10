@@ -1,0 +1,11 @@
+[package]
+name = "civ-core"
+description = "The Civilization Box - a zero-dependency Rust emergence engine: five-layer civilization neural network with real (not simulated) reinforcement learning and world-model regression, compiled to bare wasm32."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
